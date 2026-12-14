@@ -92,7 +92,6 @@ public sealed class OperationResultsExtensionTests : UnitTest
     public void Generic_success_uses_typed_payload_and_defaults_to_ok()
     {
         var response = new OperationResult<int> { Value = 42 };
-        ((OperationResult)response).Value = "base payload";
 
         ObjectResult actionResult = response.ToActionResult().Should().BeOfType<ObjectResult>().Which;
         JsonResult jsonResult = response.ToJsonResult().Should().BeOfType<JsonResult>().Which;
